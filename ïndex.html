@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kyberstalking</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#090b1f;color:#f5f4ff;font-family:'Atkinson Hyperlegible',sans-serif}
+canvas,video,#shade{position:fixed;inset:0;width:100%;height:100%;object-fit:cover}
+#shade{background:radial-gradient(circle at 25% 45%,color-mix(in srgb,var(--c) 30%,transparent),transparent 65%);transition:--c 1.2s}
+@property --c{syntax:'<color>';inherits:true;initial-value:#ff4f6d}
+video{opacity:.3}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;perspective:1100px}
+.s{position:absolute;inset:0;display:grid;grid-template-columns:450px 1fr;gap:50px;align-items:center;padding:50px 70px;opacity:0;visibility:hidden;transform:translateZ(-1400px) rotateY(-35deg);filter:blur(14px);transition:1.3s cubic-bezier(.75,0,.2,1)}
+.s.past{transform:translateZ(800px) rotateY(25deg)}
+.s.on{opacity:1;visibility:visible;transform:none;filter:none}
+h1,h2{font-family:Unbounded,sans-serif;line-height:1.15;font-weight:800}
+h2{font-size:42px;margin-top:30px}
+h2 span,h1 span{display:inline-block;opacity:0;transform:translateY(60px) rotateX(-90deg);transition:.8s cubic-bezier(.2,1.5,.4,1)}
+.on h2 span,.on h1 span{opacity:1;transform:none;transition-delay:calc(var(--i)*.06s + .7s)}
+svg{width:270px;height:270px;fill:none;stroke:var(--k);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 14px var(--k));animation:float 5s ease-in-out infinite}
+svg *{stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 2s}
+.on svg *{stroke-dashoffset:0;transition-delay:.8s}
+@keyframes float{50%{transform:translateY(-16px) rotate(3deg)}}
+ul{list-style:none;display:grid;gap:14px}
+li{font-size:26px;line-height:1.35;padding:18px 24px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);opacity:0;transform:translateX(120px) scale(.9);transition:.7s cubic-bezier(.2,1.3,.4,1)}
+li.in{opacity:1;transform:none;box-shadow:inset 5px 0 var(--k)}
+li.in:not(.now){opacity:.65}
+.full{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:30px}
+h1{font-size:88px;text-shadow:0 0 50px var(--k)}
+.full p{font-size:32px}
+.z li{opacity:1;transform:none;font-size:25px;text-align:left;padding:12px 22px;background:#1b1e45}
+.z h2{margin:0}
+#bar{position:fixed;left:0;bottom:0;height:5px;background:var(--c);transition:width .8s,background 1s}
+</style></head><body>
+<video src="pozadi.mp4" autoplay muted loop playsinline onerror="this.remove()"></video>
+<div id="shade"></div><canvas></canvas><div id="stage"></div><div id="bar"></div>
+<script>
+const icons={
+phone:'<rect x="6" y="2" width="12" height="20" rx="3" pathLength="100"/><path d="M10 18h4M9 8h6M9 11h4" pathLength="100"/>',
+eye:'<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z" pathLength="100"/><circle cx="12" cy="12" r="3.5" pathLength="100"/>',
+heart:'<path d="M12 21S3 15 3 8.500A4.500 4.500 0 0 1 12 6a4.500 4.500 0 0 1 9 2.500C21 15 12 21 12 21z" pathLength="100"/><path d="M12 6l-2 5 4 2-2 5" pathLength="100"/>',
+shield:'<path d="M12 2l8 3v6c0 6-4 9-8 11-4-2-8-5-8-11V5z" pathLength="100"/><path d="M8 12l3 3 5-6" pathLength="100"/>',
+help:'<circle cx="12" cy="12" r="10" pathLength="100"/><circle cx="12" cy="12" r="4" pathLength="100"/><path d="M5 5l4 4M19 5l-4 4M5 19l4-4M19 19l-4-4" pathLength="100"/>'};
+const parts=[
+['Co je kyberstalking','phone','#ff4f6d',['Je to opakované a dlouhodobé pronásledování člověka přes internet a mobil.','Pachatel píše, volá nebo sleduje, i když o to oběť nestojí.','Oběť se začne bát o sebe nebo o své blízké.','Může to dělat cizí člověk, spolužák i bývalý partner.','Jedna nepříjemná zpráva ještě stalking není.']],
+['Jak vypadá','eye','#a77bff',['Desítky zpráv a hovorů ve dne i v noci.','Sledování příspěvků, příběhů a polohy.','Falešné profily, pod kterými pachatel píše oběti nebo jejímu okolí.','Šíření lží, pomluv a soukromých fotek.','Výhrůžky, vydírání a nabourání do účtu.']],
+['Co to s člověkem dělá','heart','#ff9f43',['Oběť má strach a je pořád ve stresu.','Špatně spí a nedokáže se soustředit na učení.','Přestává věřit lidem a uzavírá se do sebe.','Pronásledování nekončí ani doma, protože telefon má stále u sebe.','Nebezpečné pronásledování je trestný čin podle § 354.']],
+['Jak se chránit','shield','#38d9c0',['Měj soukromý profil a nepřidávej cizí lidi.','Nezveřejňuj adresu, telefon ani to, kde zrovna jsi.','Vypni sdílení polohy v aplikacích.','Používej silná a různá hesla a dvoufázové ověření.','Než něco zveřejníš, představ si, že to uvidí kdokoli.']],
+['Co dělat, když se to děje','help','#4dabff',['Neodpovídej a nedomlouvej si schůzku.','Ulož důkazy: snímky obrazovky, data a časy.','Potom pachatele zablokuj a nahlas jeho profil.','Řekni to rodičům nebo učiteli. Není to tvoje vina.','Pomůže Linka bezpečí 116 111 a Policie ČR na čísle 158.']]];
+let w=0;
+const words=t=>t.split(' ').map(x=>`<span style="--i:${w++}">${x}</span>`).join(' ');
+const slides=[['#ff4f6d',`<h1>${words('Kyberstalking')}</h1><p>Když tě někdo pronásleduje na internetu</p>`,'full'],
+...parts.map(p=>[p[2],`<div><svg viewBox="0 0 24 24">${icons[p[1]]}</svg><h2>${words(p[0])}</h2></div><ul>${p[3].map(t=>`<li>${t}</li>`).join('')}</ul>`,'']),
+['#ffd166',`<h2>${words('Zápis do sešitu')}</h2><ul>
+<li><b>Kyberstalking</b> je opakované a dlouhodobé pronásledování přes internet a mobil.</li>
+<li><b>Projevy:</b> časté zprávy, sledování, falešné profily, výhrůžky.</li>
+<li><b>Dopady:</b> strach, stres, špatný spánek, uzavírání se.</li>
+<li><b>Prevence:</b> soukromý profil, silná hesla, nesdílet polohu.</li>
+<li><b>Obrana:</b> neodpovídat, uložit důkazy, zablokovat, říct dospělému.</li>
+<li><b>Pomoc:</b> Linka bezpečí 116 111, Policie 158.</li></ul>`,'full z']];
+const stage=document.getElementById('stage');
+stage.innerHTML=slides.map(s=>`<section class="s ${s[2]}" style="--k:${s[0]}">${s[1]}</section>`).join('');
+const S=[...stage.children];
+let n=0,k=0,speed=1;
+const items=i=>S[i].classList.contains('z')?[]:[...S[i].querySelectorAll('li')];
+function draw(){
+ S.forEach((e,i)=>{e.classList.toggle('on',i===n);e.classList.toggle('past',i<n)});
+ items(n).forEach((l,i)=>{l.classList.toggle('in',i<k);l.classList.toggle('now',i===k-1)});
+ document.documentElement.style.setProperty('--c',slides[n][0]);
+ document.getElementById('bar').style.width=(n+1)/S.length*100+'%';
+}
+function go(d){
+ if(d>0&&k<items(n).length)k++;
+ else if(d<0&&k>0)k--;
+ else{const m=n+d;if(m<0||m>=S.length)return;n=m;k=d<0?items(n).length:0;speed=28*d}
+ draw();
+}
+const cv=document.querySelector('canvas'),x=cv.getContext('2d');
+const D=Array.from({length:130},()=>({a:Math.random()*7,r:Math.random(),v:.3+Math.random()}));
+function loop(){
+ const W=cv.width=innerWidth,H=cv.height=innerHeight,R=Math.hypot(W,H)/2;
+ x.strokeStyle=x.fillStyle=slides[n][0];
+ D.forEach(p=>{
+  const o=p.r;p.r+=p.v*.0006*speed;
+  if(p.r>1)p.r-=1;if(p.r<0)p.r+=1;
+  const X=W/2+Math.cos(p.a)*p.r*R,Y=H/2+Math.sin(p.a)*p.r*R;
+  x.globalAlpha=p.r*.7;x.beginPath();x.arc(X,Y,p.r*2.5,0,7);x.fill();
+  if(Math.abs(speed)>2&&Math.abs(p.r-o)<.5){x.beginPath();x.moveTo(W/2+Math.cos(p.a)*o*R,H/2+Math.sin(p.a)*o*R);x.lineTo(X,Y);x.stroke()}
+ });
+ speed+=(1-speed)*.05;requestAnimationFrame(loop);
+}
+function fit(){stage.style.transform=`translate(-50%,-50%) scale(${Math.min(innerWidth/1280,innerHeight/720)})`}
+addEventListener('resize',fit);
+addEventListener('keydown',e=>{
+ if(['ArrowRight','PageDown',' '].includes(e.key))go(1);
+ if(['ArrowLeft','PageUp'].includes(e.key))go(-1);
+ if(e.key.toLowerCase()==='f')document.documentElement.requestFullscreen();
+});
+addEventListener('click',e=>go(e.clientX<innerWidth/3?-1:1));
+fit();loop();setTimeout(draw,100);
+</script></body></html>
