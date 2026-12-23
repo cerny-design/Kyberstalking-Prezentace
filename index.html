@@ -65,9 +65,9 @@ h1 i{display:inline-block;font-style:normal;opacity:0;transform:translateY(-300p
 .cr2{top:150px;font-size:22px;letter-spacing:.7em;color:#9aa0d8;transition:1.5s 1.2s;transform:scaleX(.5)}
 .on .cr2{opacity:1;transform:none}
 .on .cr1{opacity:1;transition:1.5s .8s}
-.nm{left:0!important;top:calc(220px + var(--i)*88px)!important;width:100%!important;text-align:center;font-size:56px!important;opacity:0;letter-spacing:.5em;filter:blur(18px);
+.nm{left:0!important;top:calc(205px + var(--i)*72px)!important;width:100%!important;text-align:center;font-size:48px!important;opacity:0;letter-spacing:.5em;filter:blur(18px);
  background:linear-gradient(100deg,#fff 42%,#ff4f6d 50%,#fff 58%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none!important}
-.on .nm{animation:nm 1.8s calc(2.2s + var(--i)*.9s) cubic-bezier(.2,.7,.2,1) both,sw 3s calc(4s + var(--i)*.9s) ease-in-out 2}
+.on .nm{animation:nm 1.8s calc(2.2s + var(--i)*.8s) cubic-bezier(.2,.7,.2,1) both,sw 3s calc(4s + var(--i)*.9s) ease-in-out 2}
 @keyframes nm{to{opacity:1;letter-spacing:.04em;filter:none}}
 @keyframes sw{from{background-position:100% 0}to{background-position:-100% 0}}
 .cr3{top:640px;font-size:26px;letter-spacing:.12em}
@@ -94,7 +94,7 @@ const D=[
 ['#f3f1ff','#171b45','polygon(100% 0,100% 0,100% 0,100% 0)','polygon(100% 0,-100% 0,100% 200%,100% 0)',`<h2>Jak se chránit?</h2><svg class="shield" width="300" height="336" viewBox="0 0 100 112"><clipPath id="c"><path d="${shield}"/></clipPath><g clip-path="url(#c)"><rect class="fill" y="4" width="100" height="108" fill="#15a37f"/></g><path d="${shield}" stroke="#171b45" stroke-width="3"/></svg><div class="set">${map(T[3],t=>`<p class="p">${t}</p>`)}</div>`],
 ['#3b2d8f','#fff','inset(100% 0 0 0)','inset(0)',`<h2 style="width:600px">Co dělat, když se to děje?</h2>${map(T[4],(t,i)=>`<div class="p step" style="left:${55+i*236}px;height:${220+i*50}px"><b>${i+1}</b>${t}</div>`)}`],
 ['#171b45','#171b45','inset(0 50% 0 50%)','inset(0)',`<div class="paper"><h2>Zápis do sešitu</h2>${map(['<b>Kyberstalking</b> je opakované a dlouhodobé pronásledování přes internet a mobil.','<b>Projevy:</b> časté zprávy, sledování, falešné profily, výhrůžky.','<b>Dopady:</b> strach, stres, špatný spánek, uzavírání se.','<b>Prevence:</b> soukromý profil, silná hesla, nesdílet polohu.','<b>Obrana:</b> neodpovídat, uložit důkazy, zablokovat, říct dospělému.','<b>Pomoc:</b> Linka bezpečí 116 111, Policie 158.'],(t,i)=>`<div style="--i:${i}">${t}</div>`)}</div>`]];
-const NAMES=['František Černý','Michal Honek','Svetozar Hejl','Kuba Baprawski'];
+const NAMES=['František Černý','Svetozar Hejl','Michal Honek','Ondra Klimeš','Vojta Vecheta'];
 D.push(['#04050d','#fff','circle(0% at 50% 50%)','circle(150% at 50% 50%)',`<p class="cr cr1">KYBERSTALKING</p><p class="cr cr2">VYTVOŘILI</p>${map(NAMES,(t,i)=>`<h2 class="nm" style="--i:${i}">${t}</h2>`)}<p class="cr cr3">Děkujeme za pozornost</p>`]);
 const M=document.querySelector('main');
 M.innerHTML=map(D,d=>`<section class="s" style="--bg:${d[0]};--fg:${d[1]};clip-path:${d[2]};--end:${d[3]}"><div class="w">${d[4]}</div></section>`);
