@@ -58,6 +58,21 @@ h1 i{display:inline-block;font-style:normal;opacity:0;transform:translateY(-300p
 .s{transition:none!important}
 .s.old{clip-path:none!important}
 .s.on{transition:clip-path 1.3s cubic-bezier(.65,0,.35,1)!important;will-change:clip-path}
+</style><style>
+.s:nth-child(8){--g:#10122e}
+.cr{width:100%;text-align:center;font-family:Unbounded,sans-serif;opacity:0;letter-spacing:.2em}
+.cr1{top:60px;font-size:20px;color:#ff4f6d}
+.cr2{top:150px;font-size:22px;letter-spacing:.7em;color:#9aa0d8;transition:1.5s 1.2s;transform:scaleX(.5)}
+.on .cr2{opacity:1;transform:none}
+.on .cr1{opacity:1;transition:1.5s .8s}
+.nm{left:0!important;top:calc(220px + var(--i)*88px)!important;width:100%!important;text-align:center;font-size:56px!important;opacity:0;letter-spacing:.5em;filter:blur(18px);
+ background:linear-gradient(100deg,#fff 42%,#ff4f6d 50%,#fff 58%) 0 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none!important}
+.on .nm{animation:nm 1.8s calc(2.2s + var(--i)*.9s) cubic-bezier(.2,.7,.2,1) both,sw 3s calc(4s + var(--i)*.9s) ease-in-out 2}
+@keyframes nm{to{opacity:1;letter-spacing:.04em;filter:none}}
+@keyframes sw{from{background-position:100% 0}to{background-position:-100% 0}}
+.cr3{top:640px;font-size:26px;letter-spacing:.12em}
+.on .cr3{opacity:1;transition:2s 7s}
+.lite .nm{animation:none!important;opacity:1;filter:none;letter-spacing:.04em;background:none;color:#fff}
 </style></head><body><main></main>
 <script>
 const T=[
@@ -79,6 +94,8 @@ const D=[
 ['#f3f1ff','#171b45','polygon(100% 0,100% 0,100% 0,100% 0)','polygon(100% 0,-100% 0,100% 200%,100% 0)',`<h2>Jak se chránit?</h2><svg class="shield" width="300" height="336" viewBox="0 0 100 112"><clipPath id="c"><path d="${shield}"/></clipPath><g clip-path="url(#c)"><rect class="fill" y="4" width="100" height="108" fill="#15a37f"/></g><path d="${shield}" stroke="#171b45" stroke-width="3"/></svg><div class="set">${map(T[3],t=>`<p class="p">${t}</p>`)}</div>`],
 ['#3b2d8f','#fff','inset(100% 0 0 0)','inset(0)',`<h2 style="width:600px">Co dělat, když se to děje?</h2>${map(T[4],(t,i)=>`<div class="p step" style="left:${55+i*236}px;height:${220+i*50}px"><b>${i+1}</b>${t}</div>`)}`],
 ['#171b45','#171b45','inset(0 50% 0 50%)','inset(0)',`<div class="paper"><h2>Zápis do sešitu</h2>${map(['<b>Kyberstalking</b> je opakované a dlouhodobé pronásledování přes internet a mobil.','<b>Projevy:</b> časté zprávy, sledování, falešné profily, výhrůžky.','<b>Dopady:</b> strach, stres, špatný spánek, uzavírání se.','<b>Prevence:</b> soukromý profil, silná hesla, nesdílet polohu.','<b>Obrana:</b> neodpovídat, uložit důkazy, zablokovat, říct dospělému.','<b>Pomoc:</b> Linka bezpečí 116 111, Policie 158.'],(t,i)=>`<div style="--i:${i}">${t}</div>`)}</div>`]];
+const NAMES=['František Černý','Michal Honek','Svetozar Hejl','Kuba Baprawski'];
+D.push(['#04050d','#fff','circle(0% at 50% 50%)','circle(150% at 50% 50%)',`<p class="cr cr1">KYBERSTALKING</p><p class="cr cr2">VYTVOŘILI</p>${map(NAMES,(t,i)=>`<h2 class="nm" style="--i:${i}">${t}</h2>`)}<p class="cr cr3">Děkujeme za pozornost</p>`]);
 const M=document.querySelector('main');
 M.innerHTML=map(D,d=>`<section class="s" style="--bg:${d[0]};--fg:${d[1]};clip-path:${d[2]};--end:${d[3]}"><div class="w">${d[4]}</div></section>`);
 const S=[...M.children];
@@ -132,10 +149,11 @@ const eye=document.querySelector('.eye'),ring=(r,w,d)=>`<circle class="r" cx="20
 eye.innerHTML=`<defs><radialGradient id="ir"><stop offset=".25" stop-color="#2a0010"/><stop offset=".6" stop-color="#ff4f6d"/><stop offset="1" stop-color="#4a0b2a"/></radialGradient></defs>
 <path d="M10 130Q200-60 390 130Q200 320 10 130Z" stroke="#fff" stroke-width="4"/><path d="M-30 130Q200-110 430 130Q200 370-30 130Z" stroke="#ff4f6d" stroke-width="1" stroke-dasharray="4 10"/>
 <g class="pupil"><circle cx="200" cy="130" r="82" fill="url(#ir)"/>${ring(72,14,'2 7')}${ring(56,3,'40 18')}${ring(94,2,'90 30')}<circle cx="200" cy="130" r="26" fill="#000"/><circle cx="218" cy="112" r="10" fill="#fff"/></g>`;
-const cv=document.querySelector('canvas.fx'),x=cv.getContext('2d'),COL=['#8f95ff','#ff4f6d','#6ee7c8','#ff9f7a','#66b8ff','#c59bff','#ffd166'];
+const cv=document.querySelector('canvas.fx'),x=cv.getContext('2d'),COL=['#8f95ff','#ff4f6d','#6ee7c8','#ff9f7a','#66b8ff','#c59bff','#ffd166','#ffffff'];
 const P=Array.from({length:150},()=>({x:Math.random(),y:Math.random(),z:.2+Math.random(),vx:0,vy:0}));
 let boost=0;
 function loop(){
+ if(document.body.classList.contains('lite')){cv.width=cv.width;return requestAnimationFrame(loop)}
  const W=innerWidth,H=innerHeight;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}x.clearRect(0,0,W,H);x.fillStyle=x.strokeStyle=COL[n];
  P.forEach(p=>{
   p.x+=(p.vx+Math.sin(p.y*9)*.0001)*p.z;p.y+=(p.vy-.0004)*p.z;p.vx*=.95;p.vy*=.95;
@@ -149,7 +167,7 @@ function loop(){
 loop();
 const base=draw;let last=0;
 draw=()=>{
- base();if(n===last)return;last=n;boost=1;
+ base();if(document.body.classList.contains('lite')){last=n;return}if(n===last)return;last=n;boost=1;
  P.forEach(p=>{const a=Math.atan2(p.y-.5,p.x-.5);p.vx=Math.cos(a)*.025;p.vy=Math.sin(a)*.025});
  const d=document.createElement('div');d.className='fx wipe';
   d.style.cssText=`width:60%;background:linear-gradient(90deg,transparent,${COL[n]}88,transparent)`;
@@ -175,11 +193,60 @@ draw=()=>{
 let prev=0;const inner=draw;
 const add=(cls,css)=>{const d=document.createElement('div');d.className='tx '+cls;d.style.cssText=css;document.body.append(d);setTimeout(()=>d.remove(),1900)};
 draw=()=>{
- inner();if(n===prev)return;prev=n;
+ inner();if(n===prev)return;prev=n;if(document.body.classList.contains('lite'))return;
  const c=COL[n];
  add('lk','color:'+c);add('rg','color:'+c);add('rg','color:#fff;animation-delay:.15s');
  for(let i=0;i<9;i++)add('st',`color:${c};top:${5+Math.random()*90}%;animation-delay:${Math.random()*.4}s`);
 };
+})();
+</script>
+<style>
+.lite .fx,.lite .tx{display:none!important}
+.lite *{filter:none!important;text-shadow:none!important;backdrop-filter:none!important;box-shadow:none!important}
+.lite .s:before{display:none}
+.lite .w,.lite .s.old,.lite .s.old .w,.lite .radar,.lite .eye .r{animation:none!important}
+.lite h1 i{animation:none!important;background:none!important;color:#fff!important}
+.lite .s{background:var(--g,#171b45)!important}
+.lite .s.on{clip-path:none!important;opacity:1;transition:opacity .6s!important}
+.lite .s{opacity:0}.lite .s.old{opacity:1}
+</style>
+<script>
+(()=>{
+const b=document.body,set=v=>b.classList.toggle('lite',v);
+if(/lite/.test(location.search))set(true);
+addEventListener('keydown',e=>{if(e.key.toLowerCase()==='l')set(!b.classList.contains('lite'))});
+// automatická detekce: když je průměr pod 40 snímků za vteřinu dvakrát po sobě, přepne se do lehkého režimu
+let f=0,t0=performance.now(),bad=0;
+(function tick(t){f++;if(t-t0>2000){const fps=f*1000/(t-t0);bad=fps<40?bad+1:0;if(bad>=2)set(true);f=0;t0=t}requestAnimationFrame(tick)})(t0);
+})();
+</script>
+<style>
+.tun{position:absolute;inset:0;width:100%;height:100%}
+.cr3{top:612px!important}
+.cr4{top:672px;font-size:17px;letter-spacing:.2em;color:#9aa0d8}
+.on .cr4{opacity:1;transition:2s 9s}
+.s:nth-child(8) .w:after{content:"";position:absolute;left:-10%;width:120%;top:360px;height:3px;background:linear-gradient(90deg,transparent,#5aa8ff,#fff,#5aa8ff,transparent);box-shadow:0 0 60px 12px #3c7dff66;opacity:0}
+.on.s:nth-child(8) .w:after{animation:ana 3s 1.6s ease-out both}
+@keyframes ana{30%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(.1)}}
+.lite .tun,.lite .w:after{display:none!important}
+</style>
+<script>
+(()=>{
+const s=S[7],c=document.createElement('canvas');c.className='tun';s.prepend(c);
+const x=c.getContext('2d'),R=Array.from({length:220},()=>({a:Math.random()*6.28,d:Math.random(),h:Math.random()<.2?350:215}));
+(function f(){
+ requestAnimationFrame(f);
+ if(n!==7||document.body.classList.contains('lite'))return;
+ const W=c.width=innerWidth,H=c.height=innerHeight,m=Math.hypot(W,H)/2;
+ x.fillStyle='#04050d';x.fillRect(0,0,W,H);
+ const g=x.createRadialGradient(W/2,H/2,0,W/2,H/2,m*.6);g.addColorStop(0,'#1a2a6c66');g.addColorStop(1,'#0000');x.fillStyle=g;x.fillRect(0,0,W,H);
+ R.forEach(r=>{
+  const o=r.d;r.d+=.004+r.d*.012;if(r.d>1){r.d=.02;r.a=Math.random()*6.28}
+  x.strokeStyle=`hsla(${r.h},90%,75%,${r.d})`;x.lineWidth=r.d*2.4;x.beginPath();
+  x.moveTo(W/2+Math.cos(r.a)*o*o*m,H/2+Math.sin(r.a)*o*o*m);x.lineTo(W/2+Math.cos(r.a)*r.d*r.d*m,H/2+Math.sin(r.a)*r.d*r.d*m);x.stroke();
+ });
+})();
+const w=s.querySelector('.w'),e=document.createElement('p');e.className='cr cr4';e.textContent='Nejsi na to sám  ·  Linka bezpečí 116 111  ·  Policie ČR 158';w.append(e);
 })();
 </script>
 </body></html>
